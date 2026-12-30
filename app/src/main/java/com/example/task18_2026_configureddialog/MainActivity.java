@@ -1,8 +1,11 @@
 package com.example.task18_2026_configureddialog;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -10,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -36,6 +40,36 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     };
     String[] itemOptions = {"פופקורן", "שתייה קלה", "חטיפים", "שמיכה", "מטען נייד"};
     boolean[] checkedItems = new boolean[itemOptions.length];
+
+
+    /**
+     * מנפחת את קובץ התפריט הכללי ומציגה אותו בסרגל העליון.
+     *
+     * @param menu התפריט שבו יוטמעו פריטי התפריט.
+     * @return את תוצאת מחלקת האב (super.onCreateOptionsMenu(menu)), שמחזירה כברירת מחדל true כדי להציג את התפריט.
+     */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main,menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    /**
+     * מטפלת בבחירת פריט מתוך התפריט הכללי ומעבירה למסך הקרדיטים.
+     *
+     * @param item הפריט שנבחר בתפריט.
+     * @return את תוצאת הטיפול של מחלקת האב (super.onOptionsItemSelected(item), שמחזירה כברירת מחדל false).
+     */
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.menu_credits) {
+            Intent si = new Intent(this, CreditsActivity.class);
+            startActivity(si);
+            return super.onOptionsItemSelected(item);
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
 
     /**
      * מאתחל את המסך, מקשר את רכיבי התצוגה ומגדיר מאזינים ללחיצות על הכפתורים.
@@ -120,7 +154,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         adb.setCancelable(false);
         adb.setTitle("תפריט כיבוד/ציוד");
 
-        adb.setMultiChoiceItems(itemOptions, null, new DialogInterface.OnMultiChoiceClickListener() {
+        adb.setMultiChoiceItems(itemOptions, tempChecked, new DialogInterface.OnMultiChoiceClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which, boolean isChecked) {
                 tempChecked[which] = isChecked;
